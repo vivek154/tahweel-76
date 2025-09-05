@@ -13,9 +13,11 @@ import {
   StatusBar,
   StyleSheet,
   Text,
+  TouchableOpacity,
   useColorScheme,
   View,
 } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import {
   Colors,
@@ -60,38 +62,31 @@ function App(): React.JSX.Element {
 
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
+    flex:1,
+    justifycontent:'center',
+    alignItems:'center'
   };
-
+  const translationY = useSharedValue(0)
+  const animatedStyle = useAnimatedStyle(()=>{
+    return {
+      transform:[
+        {translateY:translationY.value}
+      ]
+    }
+  },[])
   return (
     <SafeAreaView style={backgroundStyle}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={backgroundStyle.backgroundColor}
       />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
+      <Animated.View  style={[animatedStyle,{width:100 ,height:100,backgroundColor:'red'}]}>
+      </Animated.View>
+      <View style={{flexDirection:'row',gap:50}}>
+
+      <TouchableOpacity onPress={()=>translationY.value=translationY.value-50} style={{width:100,height:50,bottom:10,backgroundColor:'blue'}}/>
+      <TouchableOpacity onPress={()=>translationY.value=translationY.value+50} style={{width:100,height:50,bottom:10,backgroundColor:'green'}}/>
+      </View>
     </SafeAreaView>
   );
 }
